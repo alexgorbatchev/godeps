@@ -64,7 +64,7 @@ CI (`.github/workflows/ci.yml`) runs `just check` natively on Linux, macOS, and 
 ## 3. Operating Boundaries & Rules
 
 ### Always
-- **Mandatory Testing & Coverage**: Any time code is changed such that results from running that code are changed, a test file must be changed as well, and **90% code coverage is required** (verified via `just test`).
+- For executable behavior changes, add or update meaningful behavioral tests and apply the coverage scope and metrics in the `programming` skill. Preserve the existing coverage gate in `just test`.
 - **Standard Library First**: Maintain zero heavy external dependencies. Use standard library primitives for HTTP, archives, and process execution.
 - **Rate-Limit-Free HTTP Resolution**: Never query the GitHub REST API (`/repos/.../releases`) for release discovery; always use HTTP `HEAD /releases/latest` redirect headers to avoid unauthenticated rate limiting.
 - **Fail Closed**: A dependency is satisfied only when its version was read and compared successfully. Empty, unparseable, or unverifiable versions and installations that still do not satisfy the requirement are failures. A done context makes `Verify`, `Ensure`, and `InstallUnsatisfied` return `ctx.Err()`; never prompt or install after cancellation.
